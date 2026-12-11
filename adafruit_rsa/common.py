@@ -25,6 +25,13 @@ def bit_length(int_type: int) -> int:
     :param int int_type: The integer to check
     """
 
+    try:
+        return int_type.bit_length()
+    except AttributeError:
+        # int.bit_length() is missing on builds without MICROPY_CPYTHON_COMPAT. The loop
+        # below allocates a new long int per bit, which is slow for RSA-sized numbers.
+        pass
+
     length = 0
     while int_type:
         int_type >>= 1
